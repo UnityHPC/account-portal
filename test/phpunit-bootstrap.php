@@ -178,6 +178,7 @@ function ensurePIGroupDoesNotExist(string $gid)
         }
         $pi_group_entry->delete();
     }
+    $SQL->removePIGroupExpirationDate($gid);
 }
 
 function callPrivateMethod($obj, $name, ...$args)

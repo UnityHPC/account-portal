@@ -57,7 +57,6 @@ class WorkerUnityCourseTest extends UnityWebPortalTestCase
             ensurePIGroupDoesNotExist(self::$course_gid);
             ensureUserDoesNotExist(self::$course_owner_uid);
             unlink($stdin_file_path);
-            $SQL->removePIGroupExpirationDate(self::$course_gid);
         }
     }
 
