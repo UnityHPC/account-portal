@@ -39,6 +39,9 @@ $manager_uids = parse_comma_delimited_list(
 if (count($manager_uids) === 0) {
     _die("at least one group manager UID is required", 1);
 }
+$expiration = strtotime(trim(
+    readline("Enter the expiration date for the course (example: 2026/6/11): "),
+));
 
 $managers = [];
 foreach ($manager_uids as $manager_uid) {
@@ -77,6 +80,8 @@ foreach ($managers as $manager) {
     $course_pi_group->addManagerUID($manager->uid);
 }
 
+$SQL->setPIGroupExpirationDate($course_pi_group->gid, $expiration);
+
 print "LDAP entries created:\n";
 print _json_encode(
     [
@@ -88,4 +93,3 @@ print _json_encode(
     ],
     JSON_PRETTY_PRINT,
 );
-
