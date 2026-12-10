@@ -207,6 +207,7 @@ class UnityDeployment
                 while (($row = fgetcsv($handle, separator: ",", escape: "")) !== false) {
                     try {
                         assert(count($row) === 2);
+                        assert(is_string($row[0]));
                         assert(is_string($row[1]));
                         assert(ctype_digit($row[1]));
                     } catch (AssertionError $e) {
