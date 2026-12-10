@@ -2,7 +2,7 @@
 
 ## Conventions
 
-- PHP version 8.3.
+- PHP version 8.5.
 - All PHP files are required to be linted with PSR-12 and formatted with `phpcbf`.
   - Note: Some changes have been made to PSR-12, see `.phpcs-ruleset-pure.php`
 - All pure PHP files are required to be formatted with Prettier as well as above.

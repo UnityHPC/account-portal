@@ -36,14 +36,14 @@ RUN a2dissite 000-default
 RUN a2ensite unity
 RUN echo "ServerName 127.0.0.1" >> /etc/apache2/apache2.conf
 
-RUN sed -i '/display_errors/c\display_errors = on' /etc/php/8.3/apache2/php.ini
-RUN sed -i '/zend.assertions/c\zend.assertions = 1' /etc/php/8.3/apache2/php.ini
-RUN sed -i '/zend.assertions/c\zend.assertions = 1' /etc/php/8.3/cli/php.ini
-RUN sed -i '/memory_limit/c\memory_limit = -1' /etc/php/8.3/apache2/php.ini
-RUN sed -i '/zend.exception_ignore_args/c\zend.exception_ignore_args = 0' /etc/php/8.3/apache2/php.ini
-RUN sed -i '/zend.exception_ignore_args/c\zend.exception_ignore_args = 0' /etc/php/8.3/cli/php.ini
-RUN echo 'xdebug.mode=develop,coverage,debug,gcstats,profile,trace' >> /etc/php/8.3/cli/php.ini
-RUN echo 'xdebug.mode=develop,coverage,debug,gcstats,profile,trace' >> /etc/php/8.3/apache2/php.ini
+RUN sed -i '/display_errors/c\display_errors = on' /etc/php/8.5/apache2/php.ini
+RUN sed -i '/zend.assertions/c\zend.assertions = 1' /etc/php/8.5/apache2/php.ini
+RUN sed -i '/zend.assertions/c\zend.assertions = 1' /etc/php/8.5/cli/php.ini
+RUN sed -i '/memory_limit/c\memory_limit = -1' /etc/php/8.5/apache2/php.ini
+RUN sed -i '/zend.exception_ignore_args/c\zend.exception_ignore_args = 0' /etc/php/8.5/apache2/php.ini
+RUN sed -i '/zend.exception_ignore_args/c\zend.exception_ignore_args = 0' /etc/php/8.5/cli/php.ini
+RUN echo 'xdebug.mode=develop,coverage,debug,gcstats,profile,trace' >> /etc/php/8.5/cli/php.ini
+RUN echo 'xdebug.mode=develop,coverage,debug,gcstats,profile,trace' >> /etc/php/8.5/apache2/php.ini
 
 RUN mkdir -p /srv/www/unity-web
 
