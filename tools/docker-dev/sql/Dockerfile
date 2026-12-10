@@ -1,4 +1,4 @@
-FROM ubuntu:24.04
+FROM ubuntu:26.04
 
 ARG DEBIAN_FRONTEND=noninteractive
 RUN sed -i 's/ports.ubuntu.com/mirrors.ocf.berkeley.edu/' /etc/apt/sources.list.d/ubuntu.sources

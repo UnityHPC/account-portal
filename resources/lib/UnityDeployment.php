@@ -204,9 +204,10 @@ class UnityDeployment
             $i = 1;
             $handle = _fopen($fileinfo->getPathname(), "r");
             try {
-                while (($row = fgetcsv($handle, separator: ",")) !== false) {
+                while (($row = fgetcsv($handle, separator: ",", escape: "")) !== false) {
                     try {
                         assert(count($row) === 2);
+                        assert(is_string($row[0]));
                         assert(is_string($row[1]));
                         assert(ctype_digit($row[1]));
                     } catch (AssertionError $e) {

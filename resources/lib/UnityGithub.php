@@ -16,7 +16,6 @@ class UnityGithub
         curl_setopt($curl, CURLOPT_HTTPHEADER, $headers);
         $curl_output = _curl_exec($curl);
         $keys = _json_decode($curl_output, false);
-        curl_close($curl);
 
         // normally returns array of objects each with a ->key attribute
         // if bad URL or no such user, returns status=404 object

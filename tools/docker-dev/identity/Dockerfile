@@ -1,4 +1,4 @@
-FROM ubuntu:24.04
+FROM ubuntu:26.04
 
 # OpenLDAP Server
 ARG DEBIAN_FRONTEND=noninteractive
@@ -34,7 +34,7 @@ COPY phpldapadmin-apache.conf /etc/apache2/sites-available/phpldapadmin.conf
 RUN a2dissite 000-default
 RUN a2ensite phpldapadmin
 RUN echo "ServerName 127.0.0.1" >> /etc/apache2/apache2.conf
-RUN sed -i '/memory_limit/c\memory_limit = -1' /etc/php/8.3/apache2/php.ini
+RUN sed -i '/memory_limit/c\memory_limit = -1' /etc/php/8.5/apache2/php.ini
 
 EXPOSE 80
 EXPOSE 389
